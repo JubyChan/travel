@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>甘南 × 贵州 9天保姆级落地方案（广州出发·2人·1万内）</title>
+<style>
+  :root{
+    --bg:#f6f4ef; --card:#ffffff; --ink:#2b2b2b; --sub:#6b6b6b;
+    --line:#e7e2d8; --gn:#b5341f; --gn2:#c9a227; --gz:#0e7c7b; --gz2:#2a6f97;
+    --ok:#2e7d32; --warn:#c77700;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.6;font-size:15px;}
+  .wrap{max-width:1080px;margin:0 auto;padding:24px 18px 80px;}
+  header{background:linear-gradient(120deg,#b5341f,#0e7c7b);color:#fff;border-radius:18px;
+    padding:28px 26px;box-shadow:0 8px 24px rgba(0,0,0,.12);}
+  header h1{margin:0 0 6px;font-size:24px;letter-spacing:.5px;}
+  header p{margin:4px 0 0;opacity:.95;font-size:14px;}
+  .tabs{display:flex;gap:10px;margin:20px 0 6px;flex-wrap:wrap;}
+  .tab{flex:1;min-width:140px;text-align:center;padding:13px 10px;border-radius:12px;cursor:pointer;
+    background:var(--card);border:1px solid var(--line);font-weight:700;font-size:15px;transition:.2s;}
+  .tab.active[data-t="gn"]{border-color:var(--gn);color:var(--gn);box-shadow:0 4px 14px rgba(181,52,31,.18);}
+  .tab.active[data-t="gz"]{border-color:var(--gz);color:var(--gz);box-shadow:0 4px 14px rgba(14,124,123,.18);}
+  .sec{display:none;animation:fade .3s ease;}
+  .sec.show{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0;
+    box-shadow:0 3px 10px rgba(0,0,0,.04);}
+  .card h2{margin:0 0 12px;font-size:19px;border-left:5px solid var(--gn);padding-left:10px;}
+  .sec[data-t="gz"] .card h2{border-left-color:var(--gz);}
+  .card h3{margin:16px 0 8px;font-size:16px;color:var(--sub);}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;}
+  .mini{background:#faf8f3;border:1px solid var(--line);border-radius:10px;padding:12px 14px;}
+  .mini b{display:block;color:var(--gn);font-size:13px;margin-bottom:3px;}
+  .sec[data-t="gz"] .mini b{color:var(--gz);}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px;}
+  th,td{border:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:top;}
+  th{background:#f3efe6;font-weight:700;}
+  .day{border:1px solid var(--line);border-radius:12px;margin:14px 0;overflow:hidden;}
+  .day .top{background:linear-gradient(120deg,#b5341f,#c77700);color:#fff;padding:11px 16px;font-weight:700;font-size:15.5px;}
+  .sec[data-t="gz"] .day .top{background:linear-gradient(120deg,#0e7c7b,#2a6f97);}
+  .day .body{padding:14px 18px;}
+  .row{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);}
+  .row:last-child{border-bottom:none;}
+  .row .k{font-weight:700;color:var(--gn);font-size:13.5px;}
+  .sec[data-t="gz"] .row .k{color:var(--gz);}
+  .tl{list-style:none;margin:6px 0 0;padding:0;}
+  .tl li{position:relative;padding:4px 0 4px 22px;border-left:2px solid var(--line);margin-left:6px;}
+  .tl li:before{content:"◆";position:absolute;left:-7px;top:5px;color:var(--gn2);font-size:11px;}
+  .sec[data-t="gz"] .tl li:before{color:var(--gz2);}
+  .pill{display:inline-block;background:#f3efe6;border-radius:20px;padding:2px 10px;font-size:12px;margin:2px 3px 2px 0;color:var(--sub);}
+  .good{color:var(--ok);font-weight:700;}
+  .warn{color:var(--warn);font-weight:700;}
+  .tip{background:#fff8e8;border:1px solid #f0e0b0;border-radius:10px;padding:12px 14px;margin:10px 0;font-size:14px;}
+  .check{list-style:none;padding:0;margin:8px 0;columns:2;column-gap:22px;}
+  .check li{padding:3px 0 3px 24px;position:relative;break-inside:avoid;font-size:14px;}
+  .check li:before{content:"☐";position:absolute;left:0;color:var(--gn);font-size:16px;}
+  .sec[data-t="gz"] .check li:before{color:var(--gz);}
+  .nav{background:#eef6f6;border:1px solid #cfe6e6;border-radius:8px;padding:6px 10px;font-size:13px;color:#0a5a59;display:inline-block;margin:2px 0;}
+  .foot{text-align:center;color:var(--sub);font-size:12.5px;margin-top:30px;}
+  .tag{font-size:12px;padding:2px 8px;border-radius:6px;color:#fff;font-weight:700;}
+  .tag.gn{background:var(--gn);} .tag.gz{background:var(--gz);}
+  .bignum{font-size:22px;font-weight:800;color:var(--gn);}
+  .sec[data-t="gz"] .bignum{color:var(--gz);}
+  @media(max-width:600px){.check{columns:1;}.row{grid-template-columns:80px 1fr;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>甘南 × 贵州 9天8晚 · 保姆级落地方案</h1>
+  <p>广州出发 · 2人 · 目标总预算 ≤ 1万元（舒适版 ≤ 1.3万）· 8月中旬凉爽人少 · 无需自驾经验也能照做</p>
+  <p style="opacity:.8;font-size:12.5px;">示例日期：8月14日(周五)出发 — 8月22日(周六)返程，共9天8晚。可直接平移到你实际的出发日。</p>
+</header>
+
+<div class="tabs">
+  <div class="tab active" data-t="gn" onclick="sw('gn')">◆ 甘南方案（22℃石城草原）</div>
+  <div class="tab" data-t="gz" onclick="sw('gz')">◆ 贵州方案（24℃水墨古城）</div>
+</div>
+
+<!-- ===================== 甘南 ===================== -->
+<section class="sec show" data-t="gn">
+  <div class="card">
+    <h2>一、方案概览（先读这张卡）</h2>
+    <div class="grid">
+      <div class="mini"><b>天数 / 节奏</b>9天8晚，每天车程 2.5–5.5h，整体轻松不赶</div>
+      <div class="mini"><b>气温 / 体感</b>8月均 22℃，白天短袖、早晚需薄羽绒/冲锋衣，几乎无蚊虫</div>
+      <div class="mini"><b>海拔 / 高反</b>平均 2900–3300m，多数人无高反；扎尕那3000m，放慢即可</div>
+      <div class="mini"><b>人流</b>远低于大理/丽江/稻城，公路空旷，随时停车</div>
+      <div class="mini"><b>2人总预算</b><span class="bignum">¥1.05–1.35万</span><br>抢到廉航特价可压到 1万内</div>
+      <div class="mini"><b>风光气质</b>藏地石城、草原、寺庙、星空，旷野异域感强</div>
+    </div>
+    <div class="tip">
+      <b>怎么落地（3句话）：</b>① 出发前30天在航司APP抢 <b>九元 AQ1065</b>（广州06:35→兰州10:00，常¥689起/人）；
+      ② 在兰州中川T3机场「神州/一嗨」柜台取车（推荐SUV，9天约¥3300–4000），一路按本文导航开；
+      ③ 每晚住宿按本文指定村落/民宿名提前2周订。其余照 Day1–Day9 时间轴走即可。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>二、行前倒计时清单（照着打勾）</h2>
+    <h3>出发前 30 天</h3>
+    <ul class="check">
+      <li>订去程机票：九元 AQ1065（广州T2 06:35→兰州T3 10:00），2人往返约¥1400–2100；返程订傍晚/晚上的兰州→广州航班（如南航 CZ3252/CZ8986 等 17:00后起飞），留白天赴机场</li>
+      <li>同步订返程机票，往返一起买更稳</li>
+      <li>租车：神州/一嗨 APP 订「兰州中川机场T3 取还」，车型选 SUV（哈弗大狗/逍客级），买超级补充全险</li>
+    </ul>
+    <h3>出发前 14 天</h3>
+    <ul class="check">
+      <li>订住宿：夏河1晚、郎木寺1晚、<b>扎尕那达日村观景民宿2晚</b>、合作/冶力关1晚、宕昌1晚、兰州机场旁1晚（共8晚）</li>
+      <li>扎尕那民宿务必指定「达日村+能看石城/星空的观景房」，旺季紧俏</li>
+      <li>买旅游意外险（含自驾，¥30/人左右）</li>
+    </ul>
+    <h3>出发前 7 天</h3>
+    <ul class="check">
+      <li>高德/百度地图下载「甘南+甘肃离线包」，洛克之路部分无信号</li>
+      <li>网购：防晒霜SPF50、墨镜、宽檐帽、润唇膏、薄羽绒、冲锋衣、舒适徒步鞋</li>
+      <li>备红景天（提前3天吃）/ 氧气瓶2罐（兰州买¥20/罐，备用）</li>
+      <li>换汇零钱/微信支付宝绑卡，甘南部分小摊只收现金</li>
+    </ul>
+    <h3>出发前 3 天</h3>
+    <ul class="check">
+      <li>关注「扎尕那大景区」公众号，提前预约购票（避免门口排队堵车）</li>
+      <li>检查驾照、身份证原件；租车须本人信用卡/芝麻信用免押</li>
+      <li>打印/截图本文 Day 卡，存手机相册离线可读</li>
+    </ul>
+    <h3>出发当天（8/14）</h3>
+    <ul class="check">
+      <li>行李：登机箱≤7kg/人（廉航无免费托运！）+ 1背包；两人合计别超 14kg 手提</li>
+      <li>04:30 起床，05:30 到白云T2；网上值机选前排</li>
+      <li>随身带：身份证、驾照、充电宝、常用药、保温杯</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>三、交通落地（step by step）</h2>
+    <h3>去程航班（推荐）</h3>
+    <table>
+      <tr><th>航班</th><th>时刻</th><th>价(参考)</th><th>说明</th></tr>
+      <tr><td><b>九元 AQ1065</b><br>广州T2→兰州T3</td><td>06:35→10:00<br>3h25m</td><td>¥689起/人<br>（8/4、8/6常有特价）</td><td class="good">首选：到得早，取车后直奔夏河，当天不浪费</td></tr>
+      <tr><td>南航 CZ3385</td><td>14:35→17:45</td><td>¥920起/人</td><td>备选：到太晚，D1只能住兰州，少玩半天</td></tr>
+      <tr><td>南航 CZ8985</td><td>16:45→20:00</td><td>¥1030起/人</td><td>备选</td></tr>
+      <tr><td>南航 CZ3251</td><td>20:30→23:45</td><td>¥900起/人</td><td>夜班，落地即睡，D1住机场旁</td></tr>
+    </table>
+    <h3>取车流程（中川T3）</h3>
+    <ul class="tl">
+      <li>10:00 抵达 T3 到达层，按航站楼指引到「租车柜台」（神州/一嗨均在到达厅）</li>
+      <li>出示：身份证 + 驾照 + 信用卡/免押芝麻分；签合同，<b>买全险</b>（含不计免赔）</li>
+      <li>工作人员带你去停车场验车：绕车拍视频（重点：已有划痕、油量、里程），确认无误再开走</li>
+      <li>10:30 出发，导航设「夏河县城 / 拉卜楞寺」</li>
+    </ul>
+    <div class="tip">车型建议：甘南主路（G1816、G316、G213）全程柏油路，<b>轿车也行</b>；但「洛克之路」「小独库」有砂石搓板路，<b>SUV 更稳更安心</b>，且后备箱大装行李。旺季兰州租车偏贵，早订。</div>
+  </div>
+
+  <!-- Day cards -->
+  <div class="card">
+    <h2>四、9天逐日执行卡（照时间轴走）</h2>
+
+    <div class="day"><div class="top">Day 1 · 8/14 周五 ｜ 广州→兰州取车→夏河（住夏河）</div>
+      <div class="body">
+        <div class="row"><div class="k">路线</div><div>
+          <span class="nav">广州白云T2 ✈ 九元AQ1065</span> → <span class="nav">兰州中川T3取车</span> → <span class="nav">G1816乌玛高速→临夏→夏河</span><br>
+          自驾约 330km / 4.5h，过路费约¥130。
+        </div></div>
+        <div class="row"><div class="k">时间轴</div><div><ul class="tl">
+          <li>06:35 起飞；机上无餐，自带面包/水</li>
+          <li>10:00 抵兰州T3，取车（见第三节），买全险、验车</li>
+          <li>11:00 上高速赴夏河；服务区午餐：自带干粮 或 服务区牛肉面 ¥25/人</li>
+          <li>15:30 抵夏河，入住【夏河南拉更嘎民宿 / 夏河县城酒店】</li>
+          <li>16:30 若寺院未关门(17:30前)买票进 <b>拉卜楞寺</b>(¥40/人)；否则去县城逛、适应海拔</li>
+          <li>19:00 晚餐【乌泽林卡藏餐府】牦牛肉火锅/藏包子，人均¥60–80</li>
+          <li>20:30 回民宿，<b>慢走、少洗澡、多喝热水</b>适应 2900m</li>
+        </ul></div></div>
+        <div class="row"><div class="k">门票</div><div>拉卜楞寺 ¥40/人（8:30–18:00）；若今日未进，D2早再去</div></div>
+        <div class="row"><div class="k">住宿</div><div>夏河县城，推荐<b>南拉更嘎民宿</b>(服务好，可接送用餐) 或 同级，¥200–300/晚含2人</div></div>
+        <div class="row"><div class="k">注意</div><div class="warn">廉航无免费托运！2人登机行李合计≤14kg。首日别剧烈运动防高反。</div></div>
+      </div></div>
+
+    <div class="day"><div class="top">Day 2 · 8/15 周六 ｜ 夏河：拉卜楞寺+桑科草原+甘加秘境（住夏河）</div>
+      <div class="body">
+        <div class="row"><div class="k">路线</div><div><span class="nav">夏河→拉卜楞寺</span> → <span class="nav">桑科草原(316国道)</span> → <span class="nav">甘加秘境/白石崖</span> → 回夏河</div></div>
+        <div class="row"><div class="k">时间轴</div><div><ul class="tl">
+          <li>08:00 早餐后赴 <b>拉卜楞寺</b>，上午强光下金红白建筑最出片</li>
+          <li>09:00 转世界最长转经廊（顺时针）；11:00 左右大经堂辩经可拍远景</li>
+          <li>12:00 午餐：夏河县城藏面/手抓羊肉，人均¥40</li>
+          <li>13:30 驱车 <b>桑科草原</b>（免费），路边随时停，骑马¥60–100/20分钟（先谈价）</li>
+          <li>15:30 赴 <b>甘加秘境</b>（门票¥80/人，含白石崖），看八角城+悬崖溶洞</li>
+          <li>18:00 返夏河；傍晚可在县城拍经幡</li>
+          <li>19:00 晚餐：换家藏餐馆或川菜馆，人均¥50</li>
+        </ul></div></div>
+        <div class="row"><div class="k">门票</div><div>拉卜楞寺¥40 + 甘加秘境¥80 = ¥120/人</div></div>
+        <div class="row"><div class="k">住宿</div><div>同 D1 夏河民宿（连住2晚省搬行李）</div></div>
+        <div class="row"><div class="k">拍摄</div><div>拉卜楞寺外山坡免费拍全景；拍藏族同胞先征得同意。</div></div>
+      </div></div>
+
+    <div class="day"><div class="top">Day 3 · 8/16 周日 ｜ 夏河→郭莽湿地→郎木寺（住郎木寺）</div>
+      <div class="body">
+        <div class="row"><div class="k">路线</div><div><span class="nav">夏河→G316→郭莽湿地</span> → <span class="nav">尕海(远观)</span> → <span class="nav">G213→郎木寺镇</span><br>约 180km / 3.5–4h</div></div>
+        <div class="row"><div class="k">时间轴</div><div><ul class="tl">
+          <li>08:30 出发，沿途郭莽湿地观景台拍照（免费，若开放）</li>
+          <li>11:00 尕海湖远观（不进景区，沿途看即可）</li>
+          <li>12:30 途中小镇午餐：牛肉面/炒菜，人均¥40</li>
+          <li>14:30 抵 <b>郎木寺镇</b>，分甘肃寺(赛赤寺)与四川寺(格尔底寺)</li>
+          <li>15:00 游甘肃寺（¥30/人），看天葬台（尊重习俗、不拍照）</li>
+          <li>17:00 四川寺白龙江峡谷轻徒步，纳摩大峡谷清凉</li>
+          <li>19:00 晚餐：镇上藏餐馆（藏包藏肠尝鲜），人均¥50</li>
+        </ul></div></div>
+        <div class="row"><div class="k">门票</div><div>郎木寺甘肃寺 ¥30/人（四川寺另¥30可选）</div></div>
+        <div class="row"><div class="k">住宿</div><div>郎木寺镇【秘境郎木客栈 / 同级】，¥180–260/晚；镇上类型丰富</div></div>
+        <div class="row"><div class="k">注意</div><div>天黑后勿独自进草滩（牧民藏獒未拴）；明日进扎尕那前先加满油。</div></div>
+      </div></div>
+
+    <div class="day"><div class="top">Day 4 · 8/17 周一 ｜ 郎木寺→扎尕那（住扎尕那达日村）</div>
+      <div class="body">
+        <div class="row"><div class="k">路线</div><div><span class="nav">郎木寺→G213→铁布/降扎</span> → <span class="nav">「热崩路/小独库」或常规G345→扎尕那</span><br>常规路约 95km / 2.5h；小独库景观好但路窄会车难，SUV优先</div></div>
+        <div class="row"><div class="k">时间轴</div><div><ul class="tl">
+          <li>09:00 出发；若走小独库(热崩路)注意：铺装仅3.5m，会车需下路基，慢行</li>
+          <li>11:30 抵 <b>扎尕那</b> 景区大门，提前在公众号购票（¥80/人，48h内可进出）</li>
+          <li>12:00 私家车停大门停车场，换乘景交车(¥40/人往返)进村，入住达日村</li>
+          <li>13:30 午餐：村内【驴友之家】藏式火锅/牦牛肉汤锅，人均¥60</li>
+          <li>15:30 <b>仙女滩</b>木栈道轻徒步（坐景交到岔口再走20min，海拔3000缓坡，别硬爬）</li>
+          <li>18:30 回民宿露台等 <b>日落染红石城</b>（压轴画面，提前占机位）</li>
+        </ul></div></div>
+        <div class="row"><div class="k">门票</div><div>扎尕那¥80 + 景交¥40 = ¥120/人</div></div>
+        <div class="row"><div class="k">住宿</div><div><b class="good">达日村观景民宿</b>（步行5分钟到达日观景台，看日出云海），¥200–380/晚，务必提前2周订并指定观景房</div></div>
+        <div class="row"><div class="k">关键</div><div class="warn">景区内分东哇/业日/达日/代巴四村：情侣+拍照选达日；想便宜选业日；新手选东哇(配套全)。</div></div>
+      </div></div>
+
+    <div class="day"><div class="top">Day 5 · 8/18 周二 ｜ 扎尕那全天（日出+仙女湖+洛克观景台）</div>
+      <div class="body">
+        <div class="row"><div class="k">路线</div><div>扎尕那村内：达日观景台 → 仙女滩 → 仙女湖 → 洛克观景台（徒步或景交）</div></div>
+        <div class="row"><div class="k">时间轴</div><div><ul class="tl">
+          <li>05:30 步行到达日观景台占位，夏季约 06:20 日出，晨雾+日照金山</li>
+          <li>07:30 回民宿补觉/早餐</li>
+          <li>10:00 <b>仙女湖</b>轻徒步（仙女滩→湖，往返2.5h平缓）</li>
+          <li>13:00 午餐民宿或自带路餐</li>
+          <li>16:30 业日村→<b>洛克观景台</b>徒步(往返约2h，坡度温和) 或 包车</li>
+          <li>18:30 洛克观景台看 <b>日落把岩壁染橘红</b>，俯瞰整片石城</li>
+          <li>20:00 回民宿，夜间若晴可拍星空银河</li>
+        </ul></div></div>
+        <div class="row"><div class="k">门票</div><div>本日无新增门票（昨已购48h通票）</div></div>
+        <div class="row"><div class="k">住宿</div><div>同达日村民宿（连住2晚，免搬行李）</div></div>
+        <div class="row"><div class="k">拍摄</div><div class="good">压轴两天都在扎尕那：D4日落石城 + D5日出云海 + 洛克日落，是全程高潮。</div></div>
+      </div></div>
+
+    <div class="day"><div class="top">Day 6 · 8/19 周三 ｜ 扎尕那→洛克之路→合作（住合作）</div>
+      <div class="body">
+        <div class="row"><div class="k">路线</div><div><span class="nav">扎尕那→「洛克之路」(扎尕那→扎古录)</span> → <span class="nav">G316→合作市</span><br>洛克之路约106km景观道，合作约再1.5h</div></div>
+        <div class="row"><div class="k">时间轴</div><div><ul class="tl">
+          <li>08:30 出发走 <b>洛克之路</b>（建议北向南正穿，停车带多在右侧）</li>
+          <li>沿途：达西观景台、冰川遗迹、光盖山，雪山草甸密集，随停随拍</li>
+          <li>12:00 扎古录镇午餐：川菜/面，人均¥40</li>
+          <li>14:00 续行 G316 至 <b>合作市</b>，看米拉日巴佛阁(¥20/人，外观也壮观)</li>
+          <li>17:00 入住合作，休整</li>
+          <li>19:00 晚餐：合作手抓羊肉（清真，地道），人均¥60</li>
+        </ul></div></div>
+        <div class="row"><div class="k">门票</div><div>米拉日巴佛阁 ¥20/人（可选）</div></div>
+        <div class="row"><div class="k">住宿</div><div>合作市【华荣宾馆 / 同级】，设施好于景区，¥180–260/晚</div></div>
+        <div class="row"><div class="k">注意</div><div class="warn">洛克之路部分无信号，提前下离线地图；雨雪天轿车慎行，易陷车。</div></div>
+      </div></div>
+
+    <div class="day"><div class="top">Day 7 · 8/20 周四 ｜ 合作→冶力关→官鹅沟（住宕昌）</div>
+      <div class="body">
+        <div class="row"><div class="k">路线</div><div><span class="nav">合作→G248→冶力关</span> → <span class="nav">G212→宕昌官鹅沟</span><br>约 260km / 5–5.5h</div></div>
+        <div class="row"><div class="k">时间轴</div><div><ul class="tl">
+          <li>08:00 出发赴 <b>冶力关</b>（天池冶海+赤壁幽谷，门票¥60/人）</li>
+          <li>10:00 游天池冶海、赤壁幽谷，徒步轻松</li>
+          <li>12:30 中途午餐：农家乐烩菜/凉皮，人均¥40</li>
+          <li>14:30 续行 G212 至 <b>官鹅沟</b> 景区外，入住农家乐</li>
+          <li>16:00 可先逛官鹅沟沟口或休息</li>
+          <li>19:00 晚餐：官鹅沟农家乐菌菇藏牛肉火锅，人均¥60</li>
+        </ul></div></div>
+        <div class="row"><div class="k">门票</div><div>冶力关 ¥60/人；官鹅沟明日进（¥150含观光车/人）</div></div>
+        <div class="row"><div class="k">住宿</div><div>宕昌官鹅沟景区外【农家乐/客栈】，¥150–220/晚</div></div>
+      </div></div>
+
+    <div class="day"><div class="top">Day 8 · 8/21 周五 ｜ 官鹅沟全天→临夏/兰州新区（住机场旁）</div>
+      <div class="body">
+        <div class="row"><div class="k">路线</div><div><span class="nav">官鹅沟景区</span>（游玩半天） → <span class="nav">G212→临夏(八坊十三巷)</span> → <span class="nav">赴兰州中川机场旁</span><br>官鹅沟→机场约 350km / 4.5h</div></div>
+        <div class="row"><div class="k">时间轴</div><div><ul class="tl">
+          <li>08:00 进 <b>官鹅沟</b>（¥150含车/人），乘观光车游湖泊、瀑布、原始森林</li>
+          <li>12:00 沟内/沟口午餐</li>
+          <li>14:00 出发返程，经临夏 <b>八坊十三巷</b>（免费，回族风情，快速逛）</li>
+          <li>18:30 抵 <b>兰州中川机场旁</b> 还车点附近</li>
+          <li>19:30 晚餐：机场周边/新区餐馆，人均¥50</li>
+          <li>21:00 入住【兰州新区君江酒店(机场T3店) / 同级】</li>
+        </ul></div></div>
+        <div class="row"><div class="k">门票</div><div>官鹅沟 ¥150/人（含观光车）</div></div>
+        <div class="row"><div class="k">住宿</div><div>兰州新区机场旁酒店，¥200–280/晚，次日还车步行可达</div></div>
+        <div class="row"><div class="k">注意</div><div class="warn">今晚还车前把车加满油、擦净；检查无新增划痕。若明日早班机，今夜早休。</div></div>
+      </div></div>
+
+    <div class="day"><div class="top">Day 9 · 8/22 周六 ｜ 兰州还车→广州（返程）</div>
+      <div class="body">
+        <div class="row"><div class="k">路线</div><div><span class="nav">机场旁→中川T3还车</span> → <span class="nav">兰州✈广州</span></div></div>
+        <div class="row"><div class="k">时间轴</div><div><ul class="tl">
+          <li>按返程航班时间，提前2h到T3；还车：验车→确认无损伤→退押金</li>
+          <li>值机、安检、登机，返广州</li>
+          <li>抵达白云机场，行程圆满结束</li>
+        </ul></div></div>
+        <div class="row"><div class="k">返程航班</div><div>订 17:00 后 兰州中川→广州 的航班（如南航 CZ3252/CZ8986 等，以实时查询为准），留白天从容赴机场</div></div>
+      </div></div>
+
+    <div class="tip"><b>自驾铁律（全程通用）：</b>国道/省道限速 70–80km/h，双向两车道多；牧民牛羊马散养、无护栏，<b>见牲畜必减速</b>；超车前确认对向安全距离；洛克之路/小独库无信号，提前下离线地图；加油认准中石油/中石化，进山前加满。</div>
+  </div>
+
+  <div class="card">
+    <h2>五、预算明细（2人合计，人民币）</h2>
+    <table>
+      <tr><th>项目</th><th>地板价</th><th>舒适价</th><th>说明</th></tr>
+      <tr><td>机票 广州⇄兰州</td><td>¥1,400</td><td>¥3,000</td><td>地板=抢到九元¥689×2人单程；舒适=南航¥1200×2人往返</td></tr>
+      <tr><td>租车 9天 SUV</td><td>¥3,300</td><td>¥4,000</td><td>神州/一嗨兰州取还，含全险</td></tr>
+      <tr><td>油费+过路费</td><td>¥1,200</td><td>¥1,500</td><td>全程约2000km</td></tr>
+      <tr><td>住宿 8晚</td><td>¥1,600</td><td>¥2,400</td><td>扎尕那观景房最贵，其余¥150–300/晚</td></tr>
+      <tr><td>餐饮 9天</td><td>¥1,500</td><td>¥2,000</td><td>2人¥150–250/天，藏餐+面+农家乐</td></tr>
+      <tr><td>门票 2人</td><td>¥960</td><td>¥960</td><td>扎尕那240+拉卜楞80+郎木寺60+甘加160+冶力关120+官鹅沟300</td></tr>
+      <tr><td>杂费(停车/氧气/零食)</td><td>¥400</td><td>¥600</td><td>氧气罐兰州买¥20/罐</td></tr>
+      <tr><td><b>合计</b></td><td><b>¥10,360</b></td><td><b>¥13,460</b></td><td class="good">地板价≈1.03万，抢特价机票可压进1万内</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>六、行李清单（出发前打勾）</h2>
+    <ul class="check">
+      <li>身份证、驾照（原件）</li>
+      <li>信用卡/芝麻分（租车免押）</li>
+      <li>登机箱≤7kg/人 + 背包（廉航无免费托运）</li>
+      <li>薄羽绒服 + 冲锋衣（早晚10–15℃）</li>
+      <li>短袖/长袖若干、舒适徒步鞋</li>
+      <li>防晒霜SPF50、墨镜、宽檐帽、润唇膏</li>
+      <li>红景天（提前3天吃）、氧气瓶2罐</li>
+      <li>常用药（感冒/肠胃/创可贴）</li>
+      <li>充电宝、车充线、相机/手机支架</li>
+      <li>保温杯、少量现金（小摊用）</li>
+      <li>离线地图包、本文Day卡截图</li>
+      <li>保湿面膜（高原干）</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== 贵州 ===================== -->
+<section class="sec" data-t="gz">
+  <div class="card">
+    <h2>一、方案概览（先读这张卡）</h2>
+    <div class="grid">
+      <div class="mini"><b>天数 / 节奏</b>9天8晚，每天车程 2.5–3.5h，最轻松</div>
+      <div class="mini"><b>气温 / 体感</b>8月均 24.8℃，75%降雨在夜间，白天多阵雨可玩</div>
+      <div class="mini"><b>海拔 / 高反</b>几乎平地，<b>无高反</b></div>
+      <div class="mini"><b>人流</b>走「荔波+茂兰+肇兴+堂安+镇远」小众线，避开西江/黄果树人潮</div>
+      <div class="mini"><b>2人总预算</b><span class="bignum">¥0.95–1.15万</span><br>最易压进1万内</div>
+      <div class="mini"><b>风光气质</b>绿宝石水色、梯田、侗寨鼓楼、古城夜灯，温润水墨感</div>
+    </div>
+    <div class="tip">
+      <b>怎么落地（3句话）：</b>① 抢 <b>广州→贵阳</b> 早班廉航（九元/南航，约1.5h，¥500–800/人）；
+      ② 贵阳龙洞堡机场取车（轿车即可，9天约¥2500–3200），按导航开；
+      ③ 住宿按本文指定（荔波/肇兴/堂安/镇远）提前2周订。其余照 Day1–Day9 走。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>二、行前倒计时清单（照着打勾）</h2>
+    <h3>出发前 30 天</h3>
+    <ul class="check">
+      <li>订去程：广州→贵阳 早班廉航（九元航空/南航，约06:xx→08:xx，¥500–800/人）；返程订傍晚贵阳→广州航班</li>
+      <li>租车：神州/一嗨 APP 订「贵阳龙洞堡机场 取还」，轿车（轩逸/朗逸级）含全险</li>
+    </ul>
+    <h3>出发前 14 天</h3>
+    <ul class="check">
+      <li>订住宿：荔波1–2晚、肇兴1晚、堂安1晚(或回肇兴)、镇远1–2晚、贵阳机场旁1晚（共8晚）</li>
+      <li>荔波小七孔门票可提前在「一码游贵州」预约；镇远船票现场买</li>
+      <li>买旅游意外险</li>
+    </ul>
+    <h3>出发前 7 天</h3>
+    <ul class="check">
+      <li>网购：速干衣、凉鞋/溯溪鞋、雨衣/伞、防晒、驱蚊、防水手机袋</li>
+      <li>下「一码游贵州」小程序（预约景区/查实时）</li>
+      <li>备肠胃药（酸汤/米粉易水土不服）</li>
+    </ul>
+    <h3>出发前 3 天</h3>
+    <ul class="check">
+      <li>关注荔波/镇远天气，8月多夜雨，白天带伞即可</li>
+      <li>检查驾照、身份证；租车免押信用</li>
+      <li>存本文 Day 卡离线</li>
+    </ul>
+    <h3>出发当天</h3>
+    <ul class="check">
+      <li>廉航注意手提额度；带伞/雨衣上飞机备用</li>
+      <li>05:30 起床赴白云机场；随身身份证、驾照、充电宝</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>三、交通落地（step by step）</h2>
+    <h3>去程航班（推荐）</h3>
+    <table>
+      <tr><th>航班</th><th>时刻</th><th>价(参考)</th><th>说明</th></tr>
+      <tr><td><b>九元/南航 早班</b><br>广州→贵阳龙洞堡</td><td>约06:xx→08:xx<br>1h50m</td><td>¥500–800/人</td><td class="good">首选：到得早，取车赴荔波，当天玩小七孔</td></tr>
+      <tr><td>南航 午班</td><td>约12:xx→14:xx</td><td>¥700–1000/人</td><td>备选：到贵阳约14:00，赴荔波稍赶</td></tr>
+    </table>
+    <div class="tip">贵阳龙洞堡机场取车同甘南流程（柜台→验车→全险）。贵州全程高速+旅游公路，<b>轿车足够</b>，无需SUV。8月周末各景区人多，尽量工作日游玩、避开周六。</div>
+  </div>
+
+  <div class="card">
+    <h2>四、9天逐日执行卡（照时间轴走）</h2>
+
+    <div class="day"><div class="top">Day 1 · 8/14 周五 ｜ 广州→贵阳取车→荔波（住荔波）</div>
+      <div class="body">
+        <div class="row"><div class="k">路线</div><div><span class="nav">广州✈贵阳龙洞堡T2</span> → <span class="nav">取车→G76厦蓉高速→荔波</span><br>自驾约 280km / 3.5h，过路费约¥120</div></div>
+        <div class="row"><div class="k">时间轴</div><div><ul class="tl">
+          <li>早班抵贵阳，取车（验车、买全险）</li>
+          <li>10:30 上高速赴荔波；服务区午餐 ¥25/人</li>
+          <li>14:00 抵荔波，入住【樟江部落民宿 / 荔波县城酒店】(¥70–200/晚)</li>
+          <li>15:30 逛 <b>荔波古镇</b>（免费）或休息</li>
+          <li>18:00 晚餐：荔波【割肉粉】现切牛肉粉¥8、酸肉、鱼包韭菜(水族非遗¥20)，人均¥40</li>
+          <li>20:00 早休，明日小七孔早进避人流</li>
+        </ul></div></div>
+        <div class="row"><div class="k">住宿</div><div>荔波县城/樟江边民宿，¥120–200/晚</div></div>
+        <div class="row"><div class="k">注意</div><div class="warn">小七孔 6:30 前免检票，明日务必早到东门。</div></div>
+      </div></div>
+
+    <div class="day"><div class="top">Day 2 · 8/15 周六 ｜ 荔波小七孔+大七孔（住荔波/小七孔东门）</div>
+      <div class="body">
+        <div class="row"><div class="k">路线</div><div><span class="nav">荔波→小七孔景区东门</span>（观光车游玩）→ <span class="nav">大七孔</span></div></div>
+        <div class="row"><div class="k">时间轴</div><div><ul class="tl">
+          <li>07:00 到 <b>小七孔东门</b>，避开团队（团队9:30后到）</li>
+          <li>卧龙潭拍「蓝眼泪」→ 鸳鸯湖 → 水上森林(可玩水) → 小七孔古桥</li>
+          <li>12:00 景区内午餐/自带路餐</li>
+          <li>14:00 游 <b>大七孔</b>（¥55/人），天生桥乘船¥20，看峡谷</li>
+          <li>17:00 出景区，回荔波</li>
+          <li>19:00 晚餐：酸汤鱼/豆花烤鱼，人均¥50</li>
+        </ul></div></div>
+        <div class="row"><div class="k">门票</div><div>小七孔¥120 + 观光车¥40 + 大七孔¥55 = ¥215/人</div></div>
+        <div class="row"><div class="k">住宿</div><div>荔波连住，或住小七孔东门旁（方便次日茂兰）</div></div>
+        <div class="row"><div class="k">拍摄</div><div>水上森林穿凉鞋踩水；东门存包处¥5租水枪玩。</div></div>
+      </div></div>
+
+    <div class="day"><div class="top">Day 3 · 8/16 周日 ｜ 茂兰保护区溯溪（住荔波）</div>
+      <div class="body">
+        <div class="row"><div class="k">路线</div><div><span class="nav">荔波→茂兰国家级自然保护区(县城南30km)</span></div></div>
+        <div class="row"><div class="k">时间轴</div><div><ul class="tl">
+          <li>08:30 赴 <b>茂兰</b>（门票¥50 + 观光车¥50/人）</li>
+          <li>漏斗森林徒步、青龙瀑、金狮洞探秘（溶洞需手电/向导）</li>
+          <li>12:00 保护区农家午餐，山泉冰镇西瓜</li>
+          <li>15:00 螃蟹沟溯溪、尧古布依寨</li>
+          <li>18:00 回荔波，晚餐人均¥45</li>
+        </ul></div></div>
+        <div class="row"><div class="k">门票</div><div>茂兰¥50 + 观光车¥50 = ¥100/人</div></div>
+        <div class="row"><div class="k">住宿</div><div>荔波（连住3晚，免搬）</div></div>
+        <div class="row"><div class="k">注意</div><div class="warn">茂兰原生态、信号弱，徒步带水/路餐；溶洞湿滑穿防滑鞋。</div></div>
+      </div></div>
+
+    <div class="day"><div class="top">Day 4 · 8/17 周一 ｜ 荔波→肇兴侗寨（住肇兴）</div>
+      <div class="body">
+        <div class="row"><div class="k">路线</div><div><span class="nav">荔波→S88→肇兴侗寨</span>（黎平），约 200km / 3.5h</div></div>
+        <div class="row"><div class="k">时间轴</div><div><ul class="tl">
+          <li>09:00 出发赴 <b>肇兴侗寨</b>（门票¥78/人，摆渡车单程¥10）</li>
+          <li>12:30 抵寨，入住寨内民宿</li>
+          <li>13:30 午餐：侗家酸汤鱼/长桌宴，人均¥50</li>
+          <li>15:00 逛五大鼓楼（仁义礼智信）、礼团鼓楼、观景台拍全景</li>
+          <li>19:00 寨内夜景亮灯，鼓楼灯光倒映，慢走拍照</li>
+          <li>20:00 晚餐后听侗族大歌（若有演出）</li>
+        </ul></div></div>
+        <div class="row"><div class="k">门票</div><div>肇兴¥78/人 + 摆渡¥20/人 = ¥98/人</div></div>
+        <div class="row"><div class="k">住宿</div><div>肇兴寨内民宿（临河/鼓楼旁），¥150–260/晚</div></div>
+        <div class="row"><div class="k">注意</div><div>寨内石板路拖行李略累，订房时问能否接送。</div></div>
+      </div></div>
+
+    <div class="day"><div class="top">Day 5 · 8/18 周二 ｜ 肇兴→堂安梯田（压轴日落，住堂安/肇兴）</div>
+      <div class="body">
+        <div class="row"><div class="k">路线</div><div><span class="nav">肇兴→堂安梯田(乘车/徒步古道约4km)</span></div></div>
+        <div class="row"><div class="k">时间轴</div><div><ul class="tl">
+          <li>09:00 乘车或走 <b>堂安梯田古道</b>（肇兴→堂安，约2h梯田徒步，平缓)</li>
+          <li>11:00 抵 <b>堂安侗寨</b>（免费），生态博物馆、梯田层叠</li>
+          <li>12:30 堂安农家午餐，人均¥40</li>
+          <li>15:00 梯田边漫步，拍灌水梯田镜面反光</li>
+          <li>18:00 <b>梯田日落</b>（压轴画面：两人独处金色田野，几乎无人）</li>
+          <li>20:00 住堂安（星空极佳）或乘车回肇兴住</li>
+        </ul></div></div>
+        <div class="row"><div class="k">门票</div><div>堂安免费；古道免费</div></div>
+        <div class="row"><div class="k">住宿</div><div>堂安生态博物馆附近民宿¥120–200/晚，或回肇兴</div></div>
+        <div class="row"><div class="k">拍摄</div><div class="good">堂安梯田日落 + 肇兴夜鼓楼，是全程最浪漫两组画面。</div></div>
+      </div></div>
+
+    <div class="day"><div class="top">Day 6 · 8/19 周三 ｜ 肇兴→镇远古城（住镇远）</div>
+      <div class="body">
+        <div class="row"><div class="k">路线</div><div><span class="nav">肇兴→S15→镇远古城</span>，约 170km / 3h</div></div>
+        <div class="row"><div class="k">时间轴</div><div><ul class="tl">
+          <li>09:00 出发赴 <b>镇远</b>（古城免费）</li>
+          <li>12:00 抵镇远，入住古城内临河民宿</li>
+          <li>13:00 午餐：舞阳河现捞酸汤鱼，人均¥55</li>
+          <li>15:00 爬 <b>石屏山</b>(¥25/人)俯瞰「太极古城」全景</li>
+          <li>17:00 逛古巷（四方井巷、青龙洞古建筑群¥60可选）</li>
+          <li>19:30 <b>舞阳河夜游船</b>(夜场¥90/人)，古城灯影倒映河面</li>
+          <li>21:00 河边灯笼下散步，静谧如水墨</li>
+        </ul></div></div>
+        <div class="row"><div class="k">门票</div><div>石屏山¥25 + 夜游船¥90 = ¥115/人（青龙洞¥60可选）</div></div>
+        <div class="row"><div class="k">住宿</div><div>镇远古城内临河民宿（如循美/镇远往事同级），¥180–300/晚</div></div>
+        <div class="row"><div class="k">注意</div><div>镇远比凤凰安静10倍，避开周末更清幽。</div></div>
+      </div></div>
+
+    <div class="day"><div class="top">Day 7 · 8/20 周四 ｜ 镇远→青龙洞/舞阳河→凯里（住凯里/镇远）</div>
+      <div class="body">
+        <div class="row"><div class="k">路线</div><div><span class="nav">镇远青龙洞</span> → <span class="nav">舞阳河泛舟</span> → <span class="nav">赴凯里(约2h)</span></div></div>
+        <div class="row"><div class="k">时间轴</div><div><ul class="tl">
+          <li>09:00 <b>青龙洞</b>古建筑群(¥60/人)，贴崖而建的悬空寺观</li>
+          <li>11:00 舞阳河乘船游峡谷（日间船¥60/人）</li>
+          <li>13:00 午餐后赴凯里，入住</li>
+          <li>16:00 凯里【下司古镇】或苗侗风情园（免费/低价）</li>
+          <li>19:00 晚餐：凯里酸汤鱼发源地，地道，人均¥55</li>
+        </ul></div></div>
+        <div class="row"><div class="k">门票</div><div>青龙洞¥60 + 舞阳河船¥60 = ¥120/人</div></div>
+        <div class="row"><div class="k">住宿</div><div>凯里市区酒店¥160–240/晚（或续住镇远）</div></div>
+        <div class="row"><div class="k">备选</div><div>若想更原始，跳过凯里改去 <b>云台山/杉木河</b>（施秉，人少清凉）。</div></div>
+      </div></div>
+
+    <div class="day"><div class="top">Day 8 · 8/21 周五 ｜ 凯里→贵阳（青岩古镇+甲秀楼，住机场旁）</div>
+      <div class="body">
+        <div class="row"><div class="k">路线</div><div><span class="nav">凯里→G60→青岩古镇(贵阳南)</span> → <span class="nav">甲秀楼</span> → <span class="nav">龙洞堡机场旁</span><br>凯里→贵阳约 2.5h</div></div>
+        <div class="row"><div class="k">时间轴</div><div><ul class="tl">
+          <li>09:00 赴 <b>青岩古镇</b>（免费，背街石巷出片），尝卤猪脚、玫瑰糖</li>
+          <li>12:30 古镇午餐，人均¥45</li>
+          <li>14:30 回贵阳市区 <b>甲秀楼</b>（免费）拍夜景前先逛</li>
+          <li>17:00 赴龙洞堡机场旁还车点</li>
+          <li>19:00 晚餐：机场周边，人均¥50</li>
+          <li>21:00 入住机场旁酒店</li>
+        </ul></div></div>
+        <div class="row"><div class="k">门票</div><div>青岩/甲秀楼均免费</div></div>
+        <div class="row"><div class="k">住宿</div><div>贵阳龙洞堡机场旁酒店¥180–260/晚</div></div>
+        <div class="row"><div class="k">注意</div><div class="warn">今晚还车前加满油、验车；明日早班机今夜早休。</div></div>
+      </div></div>
+
+    <div class="day"><div class="top">Day 9 · 8/22 周六 ｜ 贵阳还车→广州（返程）</div>
+      <div class="body">
+        <div class="row"><div class="k">路线</div><div><span class="nav">机场旁→龙洞堡还车</span> → <span class="nav">贵阳✈广州</span></div></div>
+        <div class="row"><div class="k">时间轴</div><div><ul class="tl">
+          <li>按返程航班提前2h到，还车验车退押</li>
+          <li>值机安检登机，返广州，行程圆满</li>
+        </ul></div></div>
+        <div class="row"><div class="k">返程航班</div><div>订傍晚 贵阳→广州 航班，白天从容赴机场</div></div>
+      </div></div>
+
+    <div class="tip"><b>通用贴士：</b>贵州 8月多夜雨，白天带伞/雨衣即可，不影响玩；景区台阶多穿防滑鞋；酸汤/米粉易水土不服备肠胃药；尊重侗族/苗族习俗，寨内慢行不大声喧哗。</div>
+  </div>
+
+  <div class="card">
+    <h2>五、预算明细（2人合计，人民币）</h2>
+    <table>
+      <tr><th>项目</th><th>地板价</th><th>舒适价</th><th>说明</th></tr>
+      <tr><td>机票 广州⇄贵阳</td><td>¥1,000</td><td>¥2,000</td><td>地板=抢到¥500×2人单程；舒适=¥1000×2人往返</td></tr>
+      <tr><td>租车 9天 轿车</td><td>¥2,500</td><td>¥3,200</td><td>贵阳取还含全险</td></tr>
+      <tr><td>油费+过路费</td><td>¥1,000</td><td>¥1,200</td><td>全程约1800km</td></tr>
+      <tr><td>住宿 8晚</td><td>¥1,400</td><td>¥2,000</td><td>荔波¥120、肇兴¥200、堂安¥150、镇远¥250、凯里/贵阳¥200</td></tr>
+      <tr><td>餐饮 9天</td><td>¥1,400</td><td>¥1,800</td><td>2人¥150–220/天，粉/酸汤/农家乐</td></tr>
+      <tr><td>门票 2人</td><td>¥1,180</td><td>¥1,180</td><td>小七孔320+大七孔110+茂兰200+肇兴196+石屏山50+船180+青龙洞120</td></tr>
+      <tr><td>杂费</td><td>¥300</td><td>¥400</td><td>停车/雨具/零食</td></tr>
+      <tr><td><b>合计</b></td><td><b>¥9,780</b></td><td><b>¥11,780</b></td><td class="good">地板价≈0.98万，最易压进1万内</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>六、行李清单（出发前打勾）</h2>
+    <ul class="check">
+      <li>身份证、驾照（原件）</li>
+      <li>信用卡/芝麻分（租车免押）</li>
+      <li>登机箱（廉航注意额度）+ 背包</li>
+      <li>速干衣、薄外套（空调/夜船凉）</li>
+      <li>凉鞋/溯溪鞋（玩水）、防滑运动鞋</li>
+      <li>雨衣/折叠伞（8月多雨）</li>
+      <li>防晒霜、墨镜、驱蚊液</li>
+      <li>肠胃药、创可贴</li>
+      <li>防水手机袋（水上森林玩水）</li>
+      <li>充电宝、相机</li>
+      <li>本文Day卡截图离线</li>
+      <li>少量现金</li>
+    </ul>
+  </div>
+</section>
+
+<div class="card">
+  <h2>七、决策卡：甘南 还是 贵州？</h2>
+  <table>
+    <tr><th>维度</th><th>甘南</th><th>贵州</th></tr>
+    <tr><td>气温</td><td>22℃（最凉，需薄羽绒）</td><td>24.8℃（舒适，需防雨）</td></tr>
+    <tr><td>人流</td><td>很少</td><td>走小众线可避80%人潮</td></tr>
+    <tr><td>机票(广州往返/人)</td><td>¥700–1500</td><td>¥500–1000（仅1.5h）</td></tr>
+    <tr><td>高反</td><td>平均3000m，少数人轻微</td><td>无</td></tr>
+    <tr><td>自驾难度</td><td>中（有砂石景观路，SUV佳）</td><td>低（全程好路，轿车即可）</td></tr>
+    <tr><td>2人总预算</td><td>¥1.05–1.35万（特价可<1万）</td><td>¥0.95–1.15万（易压1万内）</td></tr>
+    <tr><td>风光气质</td><td>石城日落/草原银河（旷野）</td><td>梯田日落/古城夜船（温润）</td></tr>
+    <tr><td>美食</td><td>藏餐（牦牛/酸奶，部分人不惯）</td><td>酸汤/米粉/小吃（接受度高）</td></tr>
+  </table>
+  <div class="tip">
+    <b>选甘南</b>：想要最凉、人最少、画面最有冲击力（扎尕那石城日落+星空），且能接受高原和藏餐。<br>
+    <b>选贵州</b>：想要最省心、预算最宽、无高反、美食多、自驾最轻松，温润水墨风也浪漫。
+  </div>
+  <p class="foot">两地均可照本文时间轴直接执行。机票价格随订票时间浮动，以航司APP实时查询为准；住宿建议提前2周预订，扎尕那观景房与镇远临河房旺季紧俏。</p>
+</div>
+
+<div class="foot">本方案由 WorkBuddy 生成 · 数据基于 2025–2026 公开票价/门票/路况整理，执行前请二次确认实时信息</div>
+</div>
+
+<script>
+function sw(t){
+  document.querySelectorAll('.tab').forEach(e=>e.classList.toggle('active', e.dataset.t===t));
+  document.querySelectorAll('.sec').forEach(e=>e.classList.toggle('show', e.dataset.t===t));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
